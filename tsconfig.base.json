@@ -16,7 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "@pdr-cloud-challenge/shared": ["libs/shared/src/index.ts"]
-    }
+    },
+    "forceConsistentCasingInFileNames": true
   },
   "exclude": ["node_modules", "tmp"]
 }
