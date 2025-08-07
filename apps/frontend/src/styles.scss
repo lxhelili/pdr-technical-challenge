@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use './styles/themes/theme-colors.scss' as brand;
+
+body {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+html {
+  height: 100%;
+}
