@@ -1,1 +1,22 @@
-<router-outlet></router-outlet>
+<div class="app-container">
+  <mat-toolbar class="app-toolbar">
+    <span>{{ title }}</span>
+    <span class="flex-spacer"></span>
+
+    @if(!isOnSmileyPage()) {
+    <button mat-button (click)="navigateToSmiley()">
+      <mat-icon>sentiment_satisfied</mat-icon>
+      Smiley Page
+    </button>
+    } @else {
+    <button mat-button (click)="navigateToUsers()">
+      <mat-icon>people</mat-icon>
+      Back to Users
+    </button>
+    }
+  </mat-toolbar>
+
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
