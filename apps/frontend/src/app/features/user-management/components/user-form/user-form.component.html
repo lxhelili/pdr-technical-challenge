@@ -1,0 +1,160 @@
+<mat-card class="user-form-card">
+  <mat-card-header class="user-form-header">
+    <mat-card-title>
+      <mat-icon>person_add</mat-icon>
+      Create New User
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form
+      [formGroup]="userForm"
+      (ngSubmit)="onSubmit()"
+      class="user-form"
+      autocomplete="off"
+    >
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Role</mat-label>
+        <mat-select
+          formControlName="role"
+          (selectionChange)="onRoleChange()"
+          aria-label="User Role"
+        >
+          <mat-option value="viewer"><strong>Viewer</strong></mat-option>
+          <mat-option value="editor"><strong>Editor</strong></mat-option>
+          <mat-option value="admin"><strong>Administrator</strong></mat-option>
+        </mat-select>
+        <mat-hint>Select the user's role to see required fields</mat-hint>
+        @if(hasError('role')){
+        <mat-error>{{ getErrorMessage('role') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>
+              @if (isFieldRequired('firstName')) {
+              <span class="required">First Name</span>} @else { First Name }
+            </mat-label>
+            <input
+              matInput
+              formControlName="firstName"
+              placeholder="Enter first name"
+              aria-label="First Name"
+            />
+            <mat-icon matSuffix>person</mat-icon>
+            @if(hasError('firstName')) {
+            <mat-error>{{ getErrorMessage('firstName') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>
+              @if (isFieldRequired('lastName')) {
+              <span class="required">Last Name</span>} @else { Last Name }
+            </mat-label>
+            <input
+              matInput
+              formControlName="lastName"
+              placeholder="Enter last name"
+              aria-label="Last Name"
+            />
+            <mat-icon matSuffix>person</mat-icon>
+            @if(hasError('lastName')) {
+            <mat-error>{{ getErrorMessage('lastName') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>
+            @if (isFieldRequired('email')) {
+            <span class="required">Email Address</span>} @else { Email Address }
+          </mat-label>
+          <input
+            matInput
+            formControlName="email"
+            type="email"
+            placeholder="user@example.com"
+            aria-label="Email"
+          />
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-hint>Must be a valid email address</mat-hint>
+          @if(hasError('email')){
+          <mat-error>{{ getErrorMessage('email') }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="form-section">
+        <h3>
+          @if (selectedRole === 'viewer') { Optional Contact Information } @else
+          { Contact Information }
+        </h3>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>
+            @if (isFieldRequired('phoneNumber')) {
+            <span class="required">Phone Number</span>} @else { Phone Number }
+          </mat-label>
+          <input
+            matInput
+            formControlName="phoneNumber"
+            placeholder="+1234567890"
+            [class.required]="isFieldRequired('phoneNumber')"
+            aria-label="Phone Number"
+          />
+          <mat-icon matSuffix>phone</mat-icon>
+          @if(hasError('phoneNumber')){
+          <mat-error>{{ getErrorMessage('phoneNumber') }}</mat-error>
+          }
+        </mat-form-field>
+        <!-- TODO: Add replace with a proper date picker -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>
+            @if (isFieldRequired('birthDate')) {
+            <span class="required">Birth Date</span> } @else { Birth Date }
+          </mat-label>
+          <input
+            matInput
+            formControlName="birthDate"
+            type="date"
+            min="1900-01-01"
+            max="{{ getCurrentDate() }}"
+            [class.required]="isFieldRequired('birthDate')"
+          />
+          <mat-icon matSuffix>cake</mat-icon>
+          @if(hasError('birthDate')){
+          <mat-error>{{ getErrorMessage('birthDate') }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button
+          mat-raised-button
+          type="submit"
+          [disabled]="!zodValid || submitting"
+          class="submit-button"
+          aria-label="Create User"
+        >
+          @if(submitting) {
+          <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+          <mat-icon>person_add</mat-icon>
+          }
+          {{ submitting ? 'Creating User...' : 'Create User' }}
+        </button>
+        <button
+          mat-button
+          type="button"
+          (click)="resetForm()"
+          [disabled]="submitting"
+          aria-label="Reset Form"
+        >
+          <mat-icon>refresh</mat-icon>
+          Reset
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

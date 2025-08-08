@@ -1,0 +1,82 @@
+.user-form-card {
+  max-width: 600px;
+  margin: 24px auto;
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-section {
+  h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.87);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.submit-button {
+  flex: 1;
+  min-height: 44px;
+
+  mat-spinner {
+    margin-right: 8px;
+  }
+}
+
+.required {
+  &::after {
+    content: ' *';
+    color: var(--mat-sys-error);
+  }
+}
+
+mat-form-field {
+  &.ng-invalid.ng-touched {
+    .mat-mdc-form-field-outline {
+      border-color: var(--mat-sys-error) !important;
+    }
+  }
+}
