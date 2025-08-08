@@ -30,6 +30,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
 import { UserService } from '../../services/user.service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { UserDetailsDialogComponent } from '../user-details-dialog/user-details-dialog.component';
 
 @Component({
   selector: 'app-user-list',
@@ -128,7 +129,13 @@ export class UserListComponent implements OnInit, OnDestroy {
     this.loadUsers();
   }
 
-  viewUserDetails(user: User): void {}
+  viewUserDetails(user: User): void {
+    const dialogRef = this.dialog.open(UserDetailsDialogComponent, {
+      width: '620px',
+      data: { userId: user.id },
+      panelClass: 'user-dialog',
+    });
+  }
 
   getRoleClass(role: string): string {
     return `${role}-role`;

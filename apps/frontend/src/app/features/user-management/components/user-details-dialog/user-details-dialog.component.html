@@ -1,0 +1,113 @@
+<div mat-dialog-title class="dialog-header">
+  <div class="header-content">
+    <mat-icon class="header-icon">person</mat-icon>
+    <div>
+      <h2>User Details</h2>
+    </div>
+  </div>
+  <button mat-icon-button mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+<div mat-dialog-content>
+  @if(loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading user details...</p>
+  </div>
+  } @if(error && !loading) {
+  <div class="error-container">
+    <h3>Failed to load user</h3>
+    <mat-icon class="error-icon">error</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+  } @if(user && !loading && !error) {
+  <div class="user-content">
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>account_circle</mat-icon>
+          Basic Information
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>User ID:</label>
+            <span class="value">{{ user.id }}</span>
+          </div>
+          <div class="info-item">
+            <label>Role:</label>
+            <span class="value">{{ user.role | titlecase }}</span>
+          </div>
+          <div class="info-item">
+            <label>First Name:</label>
+            <span class="value">{{ user.firstName }}</span>
+          </div>
+          <div class="info-item">
+            <label>Last Name:</label>
+            <span class="value">{{ user.lastName }}</span>
+          </div>
+          <div class="info-item">
+            <label>Email:</label>
+            <span class="value email">{{ user.email }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>contact_phone</mat-icon>
+          Contact Information
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Phone Number:</label>
+            @if(user.phoneNumber) {
+            <span class="value">
+              <mat-icon>phone</mat-icon>
+              {{ user.phoneNumber }}
+            </span>
+            } @else {
+            <span class="no-value">Not provided</span>
+            }
+          </div>
+          <div class="info-item">
+            <label>Birth Date:</label>
+            @if(user.birthDate) {
+            <span class="value">
+              <mat-icon>cake</mat-icon>
+              {{ user.birthDate | date : 'longDate' }}</span
+            >
+            } @else {
+            <span class="no-value">Not provided</span>
+            }
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card role-info">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>security</mat-icon>
+          Role Requirements
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="role-description">
+          {{ getRoleDescription(user.role) }}
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  }
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="closeDialog()">Close</button>
+</div>
