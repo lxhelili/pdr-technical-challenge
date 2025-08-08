@@ -107,3 +107,9 @@ export const UserSchema = z.discriminatedUnion('role', [
     birthDate: birthDateField.optional(),
   }),
 ]);
+
+export const UserRoleTypeSchema = z.enum([
+  USER_ROLES.ADMIN,
+  USER_ROLES.EDITOR,
+  USER_ROLES.VIEWER,
+]);
