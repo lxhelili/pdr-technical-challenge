@@ -1,0 +1,15 @@
+.smiley-component-container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.smiley-card-header {
+  display: flex;
+  align-items: center;
+}
+
+.smiley-card-header mat-icon {
+  margin-right: 8px;
+}
