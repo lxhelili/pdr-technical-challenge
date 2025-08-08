@@ -1,0 +1,31 @@
+.user-management-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+
+  .main-tabs {
+    margin-top: 24px;
+    .mat-mdc-tab-header {
+      background-color: white;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .mat-mdc-tab-body-wrapper {
+      background-color: white;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      min-height: 400px;
+    }
+
+    .mat-mdc-tab-body-content {
+      padding: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .user-management-container {
+    padding: 16px 8px;
+  }
+}
